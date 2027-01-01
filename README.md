@@ -10,6 +10,15 @@ Manage a cafe queue, assign baristas, look up regulars and export a contact dire
 
 ![CafeFlow sample session](preview.png)
 
+## Workflow and architecture
+
+```mermaid
+flowchart TD
+    N0["Drink selection"] --> N1["Create order ticket"] --> N2["FIFO queue in ArrayDeque"] --> N3["Serve oldest order"] --> N4["Update sales total"]
+    N5["Staff directory in TreeMap"] --> N6["Assign barista"] --> N1
+    N5 --> N7["Export contacts as CSV"]
+```
+
 ## Using the app
 
 Select drinks to build a ticket, choose a barista and add the order. Serve next closes the oldest ticket. The sales total includes served orders only. Prices are example USD amounts stored as integer cents.
