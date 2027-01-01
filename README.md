@@ -1,5 +1,9 @@
 # CafeFlow
 
+**Subject**  Java Programming
+
+**Concepts**  FIFO queues with ArrayDeque, TreeMap directory lookup and CSV export
+
 Manage a cafe queue, assign baristas, look up regulars and export a contact directory.
 
 **[Open the live app](https://rishika1099.github.io/Cafe-Order-And-Staff-Manager/)** | [Java source](src/main/java/App.java) | [Tests](src/test/java/AppTest.java)
