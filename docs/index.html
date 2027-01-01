@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CafeFlow</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M4 8h14v6a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z M18 9h1a3 3 0 0 1 0 6h-1M8 2v3m5-3v3"
+            /></svg
+          >CafeFlow
+        </div>
+        <div class="actions">
+          <button id="orders" class="primary">Orders</button
+          ><button id="people">Directory</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="counter">
+        <div class="row top">
+          <div>
+            <h1>At the counter</h1>
+            <p>Build a ticket, assign a barista and serve in order.</p>
+          </div>
+          <div class="stats"><span id="stats"></span></div>
+        </div>
+        <div class="columns">
+          <div class="stack">
+            <div class="grid" id="menu"></div>
+            <div class="card">
+              <div class="row">
+                <h2>Order queue <span class="badge" id="count"></span></h2>
+                <button id="serve" class="primary">Serve next</button>
+              </div>
+              <div id="queue"></div>
+            </div>
+          </div>
+          <form id="order" class="card stack">
+            <div class="row">
+              <h2>New ticket</h2>
+              <button type="button" id="clear">Clear</button>
+            </div>
+            <div id="items"></div>
+            <div class="row">
+              <h2>Total</h2>
+              <h2 id="total"></h2>
+            </div>
+            <label
+              >Customer<input
+                id="guest"
+                maxlength="40"
+                placeholder="Walk-in"
+                list="regulars" /><datalist id="regulars"></datalist></label
+            ><label>Assign to<select id="staff"></select></label
+            ><button class="primary full" id="place">Add to queue</button>
+          </form>
+        </div>
+      </section>
+      <section hidden id="directory">
+        <div class="row top">
+          <h1>Directory</h1>
+          <button id="export">Export CSV</button>
+        </div>
+        <div class="columns">
+          <div class="card">
+            <input
+              id="find"
+              placeholder="Search names, roles or contact details"
+              aria-label="Search directory"
+            />
+            <div id="entries"></div>
+          </div>
+          <form id="contact" class="card stack">
+            <h2>Add or update</h2>
+            <label
+              >Type<select id="kind">
+                <option>Staff</option>
+                <option>Customer</option>
+              </select></label
+            ><label>Name<input id="person" required maxlength="40" /></label
+            ><label
+              >Role or contact details<input
+                id="info"
+                required
+                maxlength="80" /></label
+            ><button class="primary">Save entry</button
+            ><small>Use the same type and name to update a record.</small>
+          </form>
+        </div>
+      </section>
+      <footer>
+        <span
+          >Demo data and changes stay in this browser. Use sample
+          contacts.</span
+        ><button id="reset">Restore sample</button
+        ><a href="https://github.com/rishika1099/Cafe-Order-And-Staff-Manager"
+          >Source code ↗</a
+        >
+      </footer>
+    </main>
+    <div id="notice" role="status"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
