@@ -19,6 +19,22 @@ flowchart TD
     N5 --> N7["Export contacts as CSV"]
 ```
 
+## How Java works in this app
+
+[App.java](src/main/java/App.java) implements the data structures and exports methods with `@JSExport`. The [Maven build](pom.xml) uses TeaVM to compile Java bytecode into [engine.js](docs/engine.js). The [browser interface](docs/app.js) imports that module as `api`, so visitors can run the Java logic without installing a JVM.
+
+**Serve the next order**
+
+1. Clicking **Serve next** calls `api.serve()`. Java checks whether any tickets are open.
+2. The queue is an `ArrayDeque`. Its `remove()` method takes the oldest ticket, so a later order cannot jump ahead.
+3. Java adds that ticket’s price in cents to sales and increments the served count. The interface reads `state()` to refresh the queue and totals.
+
+From [App.java](src/main/java/App.java#L49)
+
+```java
+String ticket=tickets.remove();
+```
+
 ## Using the app
 
 Select drinks to build a ticket, choose a barista and add the order. Serve next closes the oldest ticket. The sales total includes served orders only. Prices are example USD amounts stored as integer cents.
